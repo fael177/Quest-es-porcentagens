@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Desafio de Matemática Financeira</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .question { margin-bottom: 25px; padding: 15px; border-left: 5px solid #3498db; background: #fafafa; }
+        .options { list-style: none; padding: 0; }
+        .options li { margin: 10px 0; }
+        button { width: 100%; text-align: left; padding: 12px; border: 1px solid #ddd; border-radius: 5px; background: white; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #eef6fc; border-color: #3498db; }
+        .feedback { display: none; margin-top: 10px; padding: 10px; border-radius: 5px; font-weight: bold; }
+        .correct { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .wrong { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Desafio de Matemática Financeira 🚗</h1>
+    <p>Teste seus conhecimentos sobre porcentagem, descontos e juros simples.</p>
+    
+    <div id="quiz"></div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Uma van custa R$ 120.000,00. À vista, o desconto é de 15%. Qual o valor do desconto?", 
+          options: ["R$ 12.000,00", "R$ 15.000,00", "R$ 18.000,00", "R$ 20.000,00"], 
+          correct: 2, rationale: "Cálculo: 120.000 x 0,15 = 18.000." },
+        
+        { q: "2. Qual o preço final da van de R$ 120.000,00 com 15% de desconto à vista?", 
+          options: ["R$ 102.000,00", "R$ 105.000,00", "R$ 108.000,00", "R$ 100.000,00"], 
+          correct: 0, rationale: "Cálculo: 120.000 - 18.000 = 102.000." },
+
+        { q: "3. Para a compra parcelada, a entrada é de 40% sobre R$ 120.000,00. Qual o valor?", 
+          options: ["R$ 40.000,00", "R$ 48.000,00", "R$ 50.000,00", "R$ 36.000,00"], 
+          correct: 1, rationale: "Cálculo: 120.000 x 0,40 = 48.000." },
+
+        { q: "4. Qual o saldo devedor após pagar a entrada de R$ 48.000,00?", 
+          options: ["R$ 80.000,00", "R$ 75.000,00", "R$ 72.000,00", "R$ 62.000,00"], 
+          correct: 2, rationale: "Cálculo: 120.000 - 48.000 = 72.000." },
+
+        { q: "5. Juros simples de 1% a.m sobre R$ 72.000,00 por 36 meses. Qual o total de juros?", 
+          options: ["R$ 20.000,00", "R$ 25.920,00", "R$ 30.000,00", "R$ 24.500,00"], 
+          correct: 1, rationale: "Fórmula J = C.i.t: 72.000 x 0,01 x 36 = 25.920." },
+
+        { q: "6. Qual o montante total do financiamento (Saldo + Juros)?", 
+          options: ["R$ 97.920,00", "R$ 100.000,00", "R$ 90.000,00", "R$ 120.000,00"], 
+          correct: 0, rationale: "Cálculo: 72.000 + 25.920 = 97.920." },
+
+        { q: "7. Valor de cada parcela dividindo R$ 97.920,00 em 36 vezes?", 
+          options: ["R$ 2.500,00", "R$ 3.000,00", "R$ 2.720,00", "R$ 2.850,00"], 
+          correct: 2, rationale: "Cálculo: 97.920 / 36 = 2.720." },
+
+        { q: "8. Custo total a prazo (Entrada + Parcelas)?", 
+          options: ["R$ 120.000,00", "R$ 145.920,00", "R$ 138.000,00", "R$ 150.000,00"], 
+          correct: 1, rationale: "Cálculo: 48.000 + 97.920 = 145.920." },
+
+        { q: "9. Diferença entre custo a prazo (R$ 145.920) e à vista (R$ 102.000)?", 
+          options: ["R$ 43.920,00", "R$ 25.920,00", "R$ 18.000,00", "R$ 35.000,00"], 
+          correct: 0, rationale: "Diferença: 145.920 - 102.000 = 43.920." },
+
+        { q: "10. Se a taxa de juros subisse para 2% a.m (dobro), qual o novo juro?", 
+          options: ["R$ 40.000,00", "R$ 60.000,00", "R$ 51.840,00", "R$ 25.920,00"], 
+          correct: 2, rationale: "O dobro de 25.920 é 51.840." },
+
+        { q: "11. Um carro de R$ 100.000,00 com 10% de desconto à vista custa:", 
+          options: ["R$ 95.000,00", "R$ 90.000,00", "R$ 80.000,00", "R$ 85.000,00"], 
+          correct: 1, rationale: "100.000 - 10.000 = 90.000." },
+
+        { q: "12. Valor total de 3 vans compradas à vista (R$ 102.000 cada)?", 
+          options: ["R$ 360.000,00", "R$ 320.000,00", "R$ 306.000,00", "R$ 290.000,00"], 
+          correct: 2, rationale: "102.000 x 3 = 306.000." },
+
+        { q: "13. Se a entrada fosse de 50% em 120 mil, qual o novo saldo devedor?", 
+          options: ["R$ 70.000,00", "R$ 60.000,00", "R$ 50.000,00", "R$ 65.000,00"], 
+          correct: 1, rationale: "50% de 120.000 é 60.000." },
+
+        { q: "14. Novo juro total sobre R$ 60.000 em 36 meses a 1% a.m?", 
+          options: ["R$ 18.000,00", "R$ 21.600,00", "R$ 25.920,00", "R$ 22.500,00"], 
+          correct: 1, rationale: "60.000 x 0,01 x 36 = 21.600." },
+
+        { q: "15. Economia de juros ao aumentar a entrada (25.920 - 21.600)?", 
+          options: ["R$ 12.000,00", "R$ 3.000,00", "R$ 5.000,00", "R$ 4.320,00"], 
+          correct: 3, rationale: "Diferença: 25.920 - 21.600 = 4.320." }
+    ];
+
+    const quizContainer = document.getElementById('quiz');
+
+    questions.forEach((item, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        qDiv.innerHTML = `<p><strong>${item.q}</strong></p>`;
+        
+        const optionsList = document.createElement('ul');
+        optionsList.className = 'options';
+        
+        item.options.forEach((opt, optIndex) => {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index, optIndex, btn);
+            li.appendChild(btn);
+            optionsList.appendChild(li);
+        });
+        
+        qDiv.appendChild(optionsList);
+        const feedback = document.createElement('div');
+        feedback.id = `fb-${index}`;
+        feedback.className = 'feedback';
+        qDiv.appendChild(feedback);
+        
+        quizContainer.appendChild(qDiv);
+    });
+
+    function checkAnswer(qIdx, optIdx, btn) {
+        const feedback = document.getElementById(`fb-${qIdx}`);
+        const isCorrect = optIdx === questions[qIdx].correct;
+        
+        feedback.style.display = 'block';
+        if (isCorrect) {
+            feedback.className = 'feedback correct';
+            feedback.innerText = "Correto! " + questions[qIdx].rationale;
+        } else {
+            feedback.className = 'feedback wrong';
+            feedback.innerText = "Incorreto. Tente novamente!";
+        }
+    }
+</script>
+
+</body>
+</html>
